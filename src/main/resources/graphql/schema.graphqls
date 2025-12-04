@@ -1,0 +1,36 @@
+type Customer {
+    customerId: ID!
+    name: String!
+    lastName: String
+    email: String!
+    phoneNumber: String!
+    documentType: String!
+    documentNumber: String!
+    status: String!
+    credits: [Credit!]!
+}
+
+type Credit {
+    creditId: ID!
+    customerId: ID!
+    type: String!
+    amount: Double!
+    balance: Double!
+    grantedDate: Datetime!
+    paymentsNumber: Short!
+    paymentValue: Double!
+    interestRate: Double!
+    status: String!
+}
+
+type Query {
+    allCustomers: [Customer]
+    customerById(id: ID): Customer
+}
+
+type Mutation {
+    addCustomer(name:String!, lastName:String, email:String!, phoneNumber: String!,
+                documentType: String!, documentNumber: String!): Customer
+    
+    grantCredit(customerId:ID!, type:String!, amount:Double!, paymentsNumber: Short!): Credit
+}
