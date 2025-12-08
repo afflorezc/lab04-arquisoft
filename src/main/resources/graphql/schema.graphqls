@@ -28,14 +28,28 @@ type Credit {
     status: String!
 }
 
+type User {
+    userId: ID!
+    customerId: ID!
+    email: String!
+    password: String!
+    passwordSalt: String!
+    customer: Customer!
+}
+
 type Query {
     allCustomers: [Customer]
     customerById(id: ID): Customer
+
+    allUsers: [User]
+    userById(id: ID): User
 }
 
 type Mutation {
     addCustomer(name:String!, lastName:String, email:String!, phoneNumber: String!,
                 documentType: String!, documentNumber: String!): Customer
+
+    addUser(customerId:ID!, email:String!, password:String!): User
     
     grantCredit(customerId:ID!, type:String!, amount:Float!, paymentsNumber: Int!): Credit
 }
