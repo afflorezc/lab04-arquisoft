@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.bank.credit.entity.Customer;
+import com.bank.credit.entity.Customer.CustomerStatus;
 import com.bank.credit.repository.CustomerRepository;
 
 @Service
@@ -35,7 +36,7 @@ public class CustomerService {
         customer.setPhoneNumber(phoneNumber);
         customer.setDocumentType(documentType);
         customer.setDocumentNumber(documentNumber);
-        customer.setStatus("Activo");
+        customer.setStatus(CustomerStatus.Activo);
 
         return customerRepository.save(customer);
 

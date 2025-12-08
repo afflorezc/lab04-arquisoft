@@ -2,7 +2,6 @@ package com.bank.credit.entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name="user")
@@ -23,10 +22,10 @@ public class User {
 
     @Column
     @Enumerated(EnumType.STRING)
-    private Role role = Role.USER;
+    private Role role = Role.Usuario;
 
     @OneToOne
-    @JoinColumn(name = "customer_id")
+    @JoinColumn(name = "customer_id", insertable = false, updatable=false)
     private Customer customer;
 
     public User(Long userId, Long customerId, String email, String password, Role role) {
@@ -89,7 +88,7 @@ public class User {
     }
 
     public enum Role {
-        USER,
-        ADMIN,
+        Usuario,
+        Administrador,
     }
 }

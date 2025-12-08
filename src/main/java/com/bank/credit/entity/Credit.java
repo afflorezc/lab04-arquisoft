@@ -16,7 +16,8 @@ public class Credit {
     private Long customerId;
 
     @Column
-    private Type type = Type.PERSONAL;
+    @Enumerated(EnumType.STRING)
+    private CreditType type;
 
     @Column
     private Double amount;
@@ -26,6 +27,9 @@ public class Credit {
 
     @Column 
     private LocalDateTime grantedDate;
+
+    @Column
+    private Short paymentsDay;
 
     @Column
     private Short paymentsNumber;
@@ -41,24 +45,28 @@ public class Credit {
 
     @Column
     @Enumerated(EnumType.STRING)
-    private Status status = Status.ACTIVE;
+    private CreditStatus status = CreditStatus.En_Revision;
 
     @ManyToOne
-    @JoinColumn(name = "customer_id")
+    @JoinColumn(name = "customer_id", insertable=false, updatable=false)
     private Customer customer;
 
-    public Credit(Long creditId, Long customerId, Type type, Double amount, Double balance, LocalDateTime grantedDate, Short paymentsNumber, Double paymentValue, Short paymentsDelayed, Double interestRate, Status status) {
+    public Credit(Long creditId, Long customerId, CreditType type, Double amount, Double balance,
+            LocalDateTime grantedDate, Short paymentsDay, Short paymentsNumber, Double paymentValue,
+            Short paymentsDelayed, Double interestRate, CreditStatus status, Customer customer) {
         this.creditId = creditId;
         this.customerId = customerId;
         this.type = type;
         this.amount = amount;
         this.balance = balance;
         this.grantedDate = grantedDate;
+        this.paymentsDay = paymentsDay;
         this.paymentsNumber = paymentsNumber;
         this.paymentValue = paymentValue;
         this.paymentsDelayed = paymentsDelayed;
         this.interestRate = interestRate;
         this.status = status;
+        this.customer = customer;
     }
 
     public Credit() {
@@ -80,11 +88,11 @@ public class Credit {
         this.customerId = customerId;
     }
 
-    public Type getType() {
+    public CreditType getType() {
         return type;
     }
 
-    public void setType(Type type) {
+    public void setType(CreditType type) {
         this.type = type;
     }
 
@@ -110,6 +118,14 @@ public class Credit {
 
     public void setGrantedDate(LocalDateTime grantedDate) {
         this.grantedDate = grantedDate;
+    }
+
+    public Short getPaymentsDay() {
+        return paymentsDay;
+    }
+
+    public void setPaymentsDay(Short paymentsDay) {
+        this.paymentsDay = paymentsDay;
     }
 
     public Short getPaymentsNumber() {
@@ -144,11 +160,11 @@ public class Credit {
         this.interestRate = interestRate;
     }
 
-    public Status getStatus() {
+    public CreditStatus getStatus() {
         return status;
     }
 
-    public void setStatus(Status status) {
+    public void setStatus(CreditStatus status) {
         this.status = status;
     }
 
@@ -160,20 +176,21 @@ public class Credit {
         this.customer = customer;
     }
 
-    public enum Type {
-        LEASE,
-        PERSONAL,
-        MORTGAGE,
-        STUDENT,
-        BUSINESS
+    public enum CreditType {
+        Leasing,
+        Consumo,
+        Hipotecario,
+        Educativo,
+        Negocio
     }
 
-    public enum Status {
-        UNDER_REVIEW,
-        ACTIVE,
-        PAID,
-        OVERDUE,
-        LEGAL_COLLECTION,
+    public enum CreditStatus {
+        En_Revision,
+        Activo,
+        Cancelado,
+        Mora,
+        Cobro_Juridico,
 
     }
+
 }

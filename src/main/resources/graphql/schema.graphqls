@@ -1,3 +1,6 @@
+scalar Date 
+scalar DateTime
+
 type Customer {
     customerId: ID!
     name: String!
@@ -14,12 +17,14 @@ type Credit {
     creditId: ID!
     customerId: ID!
     type: String!
-    amount: Double!
-    balance: Double!
-    grantedDate: Datetime!
-    paymentsNumber: Short!
-    paymentValue: Double!
-    interestRate: Double!
+    amount: Float!
+    balance: Float!
+    grantedDate: DateTime!
+    paymentsDay: Int!
+    paymentsNumber: Int!
+    paymentValue: Float!
+    paymentsDelayed: Int!
+    interestRate: Float!
     status: String!
 }
 
@@ -32,5 +37,5 @@ type Mutation {
     addCustomer(name:String!, lastName:String, email:String!, phoneNumber: String!,
                 documentType: String!, documentNumber: String!): Customer
     
-    grantCredit(customerId:ID!, type:String!, amount:Double!, paymentsNumber: Short!): Credit
+    grantCredit(customerId:ID!, type:String!, amount:Float!, paymentsNumber: Int!): Credit
 }

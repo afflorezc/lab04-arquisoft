@@ -10,6 +10,6 @@ import com.bank.credit.entity.Credit;
 @Repository
 public interface CreditRepository extends JpaRepository<Credit, Long> {
 
-    public List<Credit> findAllCreditsByTypes(String type);
+    public List<Credit> findAllCreditsByType(String type);
 
 }

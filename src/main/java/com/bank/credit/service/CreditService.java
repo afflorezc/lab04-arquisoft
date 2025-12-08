@@ -6,7 +6,10 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.bank.credit.entity.Credit;
+import com.bank.credit.entity.Credit.CreditStatus;
+import com.bank.credit.entity.Credit.CreditType;
 import com.bank.credit.entity.Customer;
+import com.bank.credit.entity.Customer.CustomerStatus;
 import com.bank.credit.exception.CustomerNotFoundException;
 import com.bank.credit.exception.DefaulterCustomerException;
 import com.bank.credit.exception.InactiveCustomerException;
@@ -26,18 +29,18 @@ public class CreditService {
     }
 
     public List<Credit> findAllCreditsByType(String type){
-        return creditRepository.findAllCreditsByTypes(type);
+        return creditRepository.findAllCreditsByType(type);
     }
 
-    public Credit grantCredit(Long customerId, String type, Double amount, Short paymentsNumber){
+    public Credit grantCredit(Long customerId, CreditType type, Double amount, Short paymentsNumber){
         Customer customer = customerRepository.findById(customerId)
         .orElseThrow(CustomerNotFoundException::new);
 
-        if (customer.getStatus().equalsIgnoreCase("Inactivo")){
+        if (!customer.getStatus().equals(CustomerStatus.Activo)){
             throw new InactiveCustomerException();
         }
 
-        if (customer.getStatus().equalsIgnoreCase("Moroso")){
+        if (customer.getStatus().equals(CustomerStatus.Moroso)){
             throw new DefaulterCustomerException();
         }
 
@@ -49,6 +52,10 @@ public class CreditService {
         Double paymentValue = computePaymentValue(amount, interestRate, paymentsNumber);
 
         LocalDateTime grantedDate = LocalDateTime.now();
+        Short paymentsDay = (short) (grantedDate.getDayOfMonth());
+        if(paymentsDay >30){
+            paymentsDay = 30;
+        }
         Short paymentsDelayed = 0;
 
         Credit credit = new Credit();
@@ -57,26 +64,29 @@ public class CreditService {
         credit.setAmount(amount);
         credit.setBalance(amount);
         credit.setGrantedDate(grantedDate);
+        credit.setPaymentsDay(paymentsDay);
         credit.setPaymentsNumber(paymentsNumber);
         credit.setPaymentsDelayed(paymentsDelayed);
         credit.setPaymentValue(paymentValue);
         credit.setInterestRate(interestRate);
-        credit.setStatus("Otorgado");
+        credit.setStatus(CreditStatus.Activo);
 
         return creditRepository.save(credit);
 
     }
 
-    private Double computeInterestRate(String type){
+    private Double computeInterestRate(CreditType type){
         /*
         Returns the nominal annual interest rate for the credit
         according the given type as a percentage in fraction form
          */
         switch(type){
-            case "Leasing": return 0.18;
-            case "Hipotecario": return 0.15;
-            case "Consumo": return 0.30;
-
+            case Leasing: return 0.18;
+            case Hipotecario: return 0.15;
+            case Consumo: return 0.30;
+            case Educativo: return 0.13;
+            case Negocio: return 0.12;
+            
             default: return null;
         }
     }

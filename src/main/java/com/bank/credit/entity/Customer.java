@@ -32,12 +32,12 @@ public class Customer {
 
     @Column
     @Enumerated(EnumType.STRING)
-    private Status status = Status.ACTIVE;
+    private CustomerStatus status = CustomerStatus.Activo;
 
-    @OneToMany(mappedBy = "credit", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     private List<Credit> credits;
 
-    public Customer(Long customerId, String name, String lastName, String email, String phoneNumber, String documentType, String documentNumber, Status status) {
+    public Customer(Long customerId, String name, String lastName, String email, String phoneNumber, String documentType, String documentNumber, CustomerStatus status) {
         this.customerId = customerId;
         this.name = name;
         this.lastName = lastName;
@@ -107,11 +107,11 @@ public class Customer {
         this.documentNumber = documentNumber;
     }
 
-    public Status getStatus() {
+    public CustomerStatus getStatus() {
         return status;
     }
 
-    public void setStatus(Status status) {
+    public void setStatus(CustomerStatus status) {
         this.status = status;
     }
 
@@ -123,8 +123,9 @@ public class Customer {
         this.credits = credits;
     }
 
-    public enum Status {
-        ACTIVE,
-        INACTIVE
+    public enum CustomerStatus {
+        Activo,
+        Inactivo,
+        Moroso
     }
 }
