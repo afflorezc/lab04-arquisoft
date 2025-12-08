@@ -88,8 +88,13 @@
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-webflux</artifactId>
 			<scope>test</scope>
-
 		</dependency>
+		<!-- Bcrypt algorithm -->
+		<dependency>
+			<groupId>org.mindrot</groupId>
+			<artifactId>jbcrypt</artifactId>
+			<version>0.4</version>
+    	</dependency>
 	</dependencies>
 
 	<build>

@@ -43,11 +43,16 @@ type Query {
 
     allUsers: [User]
     userById(id: ID): User
+
+    Login(email: String!, password: String!): User
 }
 
 type Mutation {
     addCustomer(name:String!, lastName:String, email:String!, phoneNumber: String!,
                 documentType: String!, documentNumber: String!): Customer
+    
+    registerCustomer(name:String!, lastName:String!, email:String!, password: String!,
+                     phoneNumber:String!, documentType:String!, documentNumber: String!): User
 
     addUser(customerId:ID!, email:String!, password:String!): User
     

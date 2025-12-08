@@ -1,7 +1,11 @@
 package com.bank.credit.service;
 
 import com.bank.credit.entity.User;
+import com.bank.credit.exception.InvalidPasswordException;
+import com.bank.credit.exception.UserNotFoundException;
 import com.bank.credit.repository.UserRepository;
+import com.bank.credit.util.Encryption;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,10 +32,24 @@ public class UserService {
         User user = new User();
         user.setCustomerId(customerId);
         user.setEmail(email);
-        user.setPassword(password);
+        user.setPassword(Encryption.encryptWord(password));
         user.setRole(role);
 
         return userRepository.save(user);
 
+    }
+
+    public User Login(String userEmail, String userPasword){
+        
+        try{
+            User user = userRepository.findByEmail(userEmail);
+            if(!Encryption.checkPassword(userPasword, user.getPassword())){
+                throw new InvalidPasswordException();
+            } else{
+                return user;
+            }
+        } catch(Exception e){
+            throw new UserNotFoundException();
+        }
     }
 }
